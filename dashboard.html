@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Property Management System</title>
+    <link rel="stylesheet" href="styles/common.css">
+    <link rel="stylesheet" href="styles/dashboard.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">🏢 PMS</div>
+        <div class="nav-links">
+            <a href="dashboard.html" class="active">Dashboard</a>
+            <a href="properties.html">Properties</a>
+            <a href="tenants.html">Tenants</a>
+            <a href="maintenance.html">Maintenance</a>
+            <a href="finances.html">Finances</a>
+            <a href="documents.html">Documents</a>
+        </div>
+        <div class="nav-user">
+            <span id="userName">User</span>
+            <button onclick="logout()" class="btn-logout">Logout</button>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <div class="dashboard-header">
+            <h1>Dashboard</h1>
+            <div class="date-display" id="currentDate"></div>
+        </div>
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">🏠</div>
+                <div class="stat-content">
+                    <h3 id="totalProperties">0</h3>
+                    <p>Total Properties</p>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon">✅</div>
+                <div class="stat-content">
+                    <h3 id="occupiedUnits">0</h3>
+                    <p>Occupied Units</p>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon">📭</div>
+                <div class="stat-content">
+                    <h3 id="vacantUnits">0</h3>
+                    <p>Vacant Units</p>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon">💰</div>
+                <div class="stat-content">
+                    <h3 id="monthlyRevenue">$0</h3>
+                    <p>Monthly Revenue</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="dashboard-grid">
+            <div class="dashboard-section">
+                <h2>Recent Maintenance Requests</h2>
+                <div class="maintenance-list" id="recentMaintenance">
+                    <p class="no-data">No recent maintenance requests</p>
+                </div>
+            </div>
+            
+            <div class="dashboard-section">
+                <h2>Upcoming Rent Due</h2>
+                <div class="rent-list" id="upcomingRent">
+                    <p class="no-data">No upcoming rent payments</p>
+                </div>
+            </div>
+            
+            <div class="dashboard-section">
+                <h2>Pending Applications</h2>
+                <div class="applications-list" id="pendingApplications">
+                    <p class="no-data">No pending applications</p>
+                </div>
+            </div>
+            
+            <div class="dashboard-section">
+                <h2>Expiring Leases (Next 60 Days)</h2>
+                <div class="leases-list" id="expiringLeases">
+                    <p class="no-data">No leases expiring soon</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="scripts/data.js"></script>
+    <script src="scripts/common.js"></script>
+    <script src="scripts/dashboard.js"></script>
+</body>
+</html>

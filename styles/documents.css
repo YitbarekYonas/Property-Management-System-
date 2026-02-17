@@ -1,0 +1,252 @@
+/* Documents Grid */
+.documents-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.document-card {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+}
+
+.document-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+}
+
+.document-icon {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+
+.document-name {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.document-type {
+    font-size: 0.85rem;
+    color: #666;
+    text-transform: capitalize;
+    margin-bottom: 10px;
+}
+
+.document-property {
+    color: #667eea;
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+}
+
+.document-meta {
+    padding-top: 15px;
+    border-top: 1px solid #e1e8ed;
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: #999;
+}
+
+.document-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.btn-view {
+    flex: 1;
+    padding: 8px;
+    background: #667eea;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.btn-view:hover {
+    background: #5568d3;
+}
+
+.btn-download {
+    flex: 1;
+    padding: 8px;
+    background: #28a745;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.btn-download:hover {
+    background: #218838;
+}
+
+/* Lease Generator Preview */
+.lease-preview {
+    background: white;
+    padding: 40px;
+    border: 1px solid #e1e8ed;
+    border-radius: 8px;
+    font-family: 'Times New Roman', serif;
+    line-height: 1.8;
+}
+
+.lease-preview h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 1.8rem;
+    color: #333;
+}
+
+.lease-preview h3 {
+    margin-top: 25px;
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+    color: #333;
+    border-bottom: 2px solid #e1e8ed;
+    padding-bottom: 5px;
+}
+
+.lease-preview p {
+    margin-bottom: 15px;
+    color: #333;
+    text-align: justify;
+}
+
+.lease-preview strong {
+    font-weight: bold;
+}
+
+.lease-field {
+    display: inline-block;
+    min-width: 150px;
+    border-bottom: 1px solid #333;
+    padding: 0 5px;
+    font-weight: bold;
+}
+
+.lease-signatures {
+    margin-top: 50px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+}
+
+.signature-block {
+    text-align: center;
+}
+
+.signature-line {
+    border-top: 1px solid #333;
+    padding-top: 10px;
+    margin-top: 40px;
+}
+
+/* Notice Preview */
+.notice-preview {
+    background: white;
+    padding: 40px;
+    border: 1px solid #e1e8ed;
+    border-radius: 8px;
+    font-family: 'Times New Roman', serif;
+    line-height: 1.8;
+}
+
+.notice-preview h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 1.8rem;
+    color: #333;
+    text-transform: uppercase;
+}
+
+.notice-preview .notice-date {
+    text-align: right;
+    margin-bottom: 30px;
+    color: #666;
+}
+
+.notice-preview .notice-to {
+    margin-bottom: 30px;
+}
+
+.notice-preview .notice-body {
+    margin: 30px 0;
+    text-align: justify;
+}
+
+.notice-preview .notice-footer {
+    margin-top: 50px;
+}
+
+/* Document Preview Actions */
+.preview-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 2px solid #e1e8ed;
+}
+
+.btn-print {
+    padding: 10px 20px;
+    background: #6c757d;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.btn-print:hover {
+    background: #5a6268;
+}
+
+.btn-save {
+    padding: 10px 20px;
+    background: #28a745;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.btn-save:hover {
+    background: #218838;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .documents-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .lease-preview,
+    .notice-preview {
+        padding: 20px;
+    }
+    
+    .lease-signatures {
+        grid-template-columns: 1fr;
+    }
+}

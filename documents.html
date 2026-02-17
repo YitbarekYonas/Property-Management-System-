@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documents - Property Management System</title>
+    <link rel="stylesheet" href="styles/common.css">
+    <link rel="stylesheet" href="styles/documents.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">🏢 PMS</div>
+        <div class="nav-links">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="properties.html">Properties</a>
+            <a href="tenants.html">Tenants</a>
+            <a href="maintenance.html">Maintenance</a>
+            <a href="finances.html">Finances</a>
+            <a href="documents.html" class="active">Documents</a>
+        </div>
+        <div class="nav-user">
+            <span id="userName">User</span>
+            <button onclick="logout()" class="btn-logout">Logout</button>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <div class="page-header">
+            <h1>Document Management</h1>
+            <button class="btn-primary" onclick="openDocumentModal()">+ Upload Document</button>
+        </div>
+        
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('leases')">Leases</button>
+            <button class="tab-btn" onclick="switchTab('ids')">Tenant IDs</button>
+            <button class="tab-btn" onclick="switchTab('notices')">Notices</button>
+            <button class="tab-btn" onclick="switchTab('all')">All Documents</button>
+        </div>
+        
+        <div id="leasesTab" class="tab-content active">
+            <div class="section-header">
+                <h2>Lease Agreements</h2>
+                <button class="btn-secondary" onclick="openLeaseGeneratorModal()">Generate New Lease</button>
+            </div>
+            <div class="documents-grid" id="leasesGrid"></div>
+        </div>
+        
+        <div id="idsTab" class="tab-content">
+            <div class="section-header">
+                <h2>Tenant Identification Documents</h2>
+            </div>
+            <div class="documents-grid" id="idsGrid"></div>
+        </div>
+        
+        <div id="noticesTab" class="tab-content">
+            <div class="section-header">
+                <h2>Notices & Legal Documents</h2>
+                <button class="btn-secondary" onclick="openNoticeModal()">Generate Notice</button>
+            </div>
+            <div class="documents-grid" id="noticesGrid"></div>
+        </div>
+        
+        <div id="allTab" class="tab-content">
+            <div class="section-header">
+                <h2>All Documents</h2>
+                <input type="text" id="searchDocuments" placeholder="Search documents..." class="search-input" oninput="filterDocuments()">
+            </div>
+            <div class="documents-grid" id="allDocsGrid"></div>
+        </div>
+    </div>
+    
+    <!-- Upload Document Modal -->
+    <div id="documentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Upload Document</h2>
+                <span class="close" onclick="closeDocumentModal()">&times;</span>
+            </div>
+            <form id="documentForm">
+                <div class="form-group">
+                    <label for="docType">Document Type</label>
+                    <select id="docType" required>
+                        <option value="">Select type</option>
+                        <option value="lease">Lease Agreement</option>
+                        <option value="id">Tenant ID</option>
+                        <option value="notice">Notice</option>
+                        <option value="inspection">Inspection Report</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="docProperty">Associated Property</label>
+                    <select id="docProperty" required></select>
+                </div>
+                <div class="form-group">
+                    <label for="docName">Document Name</label>
+                    <input type="text" id="docName" required>
+                </div>
+                <div class="form-group">
+                    <label for="docFile">File (Simulated)</label>
+                    <input type="text" id="docFile" placeholder="document.pdf" required>
+                    <small>In production, this would be a file upload</small>
+                </div>
+                <div class="form-group">
+                    <label for="docNotes">Notes</label>
+                    <textarea id="docNotes" rows="2"></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" onclick="closeDocumentModal()">Cancel</button>
+                    <button type="submit" class="btn-primary">Upload</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Lease Generator Modal -->
+    <div id="leaseGeneratorModal" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h2>Generate Lease Agreement</h2>
+                <span class="close" onclick="closeLeaseGeneratorModal()">&times;</span>
+            </div>
+            <form id="leaseGeneratorForm">
+                <h3>Property & Tenant</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="leaseProperty">Property</label>
+                        <select id="leaseProperty" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="leaseTenant">Tenant</label>
+                        <select id="leaseTenant" required></select>
+                    </div>
+                </div>
+                
+                <h3>Lease Terms</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="leaseStart">Start Date</label>
+                        <input type="date" id="leaseStart" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="leaseEnd">End Date</label>
+                        <input type="date" id="leaseEnd" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="leaseRent">Monthly Rent ($)</label>
+                        <input type="number" id="leaseRent" step="0.01" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="leaseDeposit">Security Deposit ($)</label>
+                        <input type="number" id="leaseDeposit" step="0.01" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="leaseLateFee">Late Fee ($)</label>
+                        <input type="number" id="leaseLateFee" step="0.01" min="0" value="50">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="leaseTerms">Additional Terms</label>
+                    <textarea id="leaseTerms" rows="4" placeholder="Enter any additional terms or conditions..."></textarea>
+                </div>
+                
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" onclick="closeLeaseGeneratorModal()">Cancel</button>
+                    <button type="submit" class="btn-primary">Generate Lease</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Notice Generator Modal -->
+    <div id="noticeModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Generate Notice</h2>
+                <span class="close" onclick="closeNoticeModal()">&times;</span>
+            </div>
+            <form id="noticeForm">
+                <div class="form-group">
+                    <label for="noticeType">Notice Type</label>
+                    <select id="noticeType" required>
+                        <option value="">Select type</option>
+                        <option value="eviction">Eviction Notice</option>
+                        <option value="lease_renewal">Lease Renewal</option>
+                        <option value="rent_increase">Rent Increase</option>
+                        <option value="violation">Lease Violation</option>
+                        <option value="inspection">Inspection Notice</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="noticeProperty">Property</label>
+                    <select id="noticeProperty" required></select>
+                </div>
+                <div class="form-group">
+                    <label for="noticeTenant">Tenant</label>
+                    <select id="noticeTenant" required></select>
+                </div>
+                <div class="form-group">
+                    <label for="noticeDate">Notice Date</label>
+                    <input type="date" id="noticeDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="noticeReason">Reason / Details</label>
+                    <textarea id="noticeReason" rows="4" required></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" onclick="closeNoticeModal()">Cancel</button>
+                    <button type="submit" class="btn-primary">Generate Notice</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Document Preview Modal -->
+    <div id="documentPreviewModal" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h2>Document Preview</h2>
+                <span class="close" onclick="closeDocumentPreviewModal()">&times;</span>
+            </div>
+            <div id="documentPreviewContent"></div>
+        </div>
+    </div>
+    
+    <script src="scripts/data.js"></script>
+    <script src="scripts/common.js"></script>
+    <script src="scripts/documents.js"></script>
+</body>
+</html>
+

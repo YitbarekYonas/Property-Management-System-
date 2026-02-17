@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tenants - Property Management System</title>
+    <link rel="stylesheet" href="styles/common.css">
+    <link rel="stylesheet" href="styles/tenants.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">🏢 PMS</div>
+        <div class="nav-links">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="properties.html">Properties</a>
+            <a href="tenants.html" class="active">Tenants</a>
+            <a href="maintenance.html">Maintenance</a>
+            <a href="finances.html">Finances</a>
+            <a href="documents.html">Documents</a>
+        </div>
+        <div class="nav-user">
+            <span id="userName">User</span>
+            <button onclick="logout()" class="btn-logout">Logout</button>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <div class="page-header">
+            <h1>Tenant Management</h1>
+            <button class="btn-primary" onclick="openApplicationModal()">+ New Application</button>
+        </div>
+        
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('applications')">Applications</button>
+            <button class="tab-btn" onclick="switchTab('current')">Current Tenants</button>
+            <button class="tab-btn" onclick="switchTab('screening')">Screening Queue</button>
+        </div>
+        
+        <div id="applicationsTab" class="tab-content active">
+            <div class="section-header">
+                <h2>Tenant Applications</h2>
+                <input type="text" id="searchApplications" placeholder="Search applications..." class="search-input">
+            </div>
+            <div class="applications-table" id="applicationsTable"></div>
+        </div>
+        
+        <div id="currentTab" class="tab-content">
+            <div class="section-header">
+                <h2>Current Tenants</h2>
+                <input type="text" id="searchTenants" placeholder="Search tenants..." class="search-input">
+            </div>
+            <div class="tenants-grid" id="tenantsGrid"></div>
+        </div>
+        
+        <div id="screeningTab" class="tab-content">
+            <div class="section-header">
+                <h2>Screening Queue</h2>
+            </div>
+            <div class="screening-list" id="screeningList"></div>
+        </div>
+    </div>
+    
+    <!-- Application Modal -->
+    <div id="applicationModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>New Tenant Application</h2>
+                <span class="close" onclick="closeApplicationModal()">&times;</span>
+            </div>
+            <form id="applicationForm">
+                <h3>Personal Information</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="appFirstName">First Name</label>
+                        <input type="text" id="appFirstName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="appLastName">Last Name</label>
+                        <input type="text" id="appLastName" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="appEmail">Email</label>
+                        <input type="email" id="appEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="appPhone">Phone</label>
+                        <input type="tel" id="appPhone" required>
+                    </div>
+                </div>
+                
+                <h3>Employment Information</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="appEmployer">Current Employer</label>
+                        <input type="text" id="appEmployer" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="appIncome">Annual Income ($)</label>
+                        <input type="number" id="appIncome" min="0" required>
+                    </div>
+                </div>
+                
+                <h3>Property Selection</h3>
+                <div class="form-group">
+                    <label for="appProperty">Desired Property</label>
+                    <select id="appProperty" required>
+                        <option value="">Select a property</option>
+                    </select>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="appMoveInDate">Desired Move-in Date</label>
+                        <input type="date" id="appMoveInDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="appOccupants">Number of Occupants</label>
+                        <input type="number" id="appOccupants" min="1" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="appConsent" required>
+                        I consent to background and credit checks
+                    </label>
+                </div>
+                
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" onclick="closeApplicationModal()">Cancel</button>
+                    <button type="submit" class="btn-primary">Submit Application</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Application Detail Modal -->
+    <div id="applicationDetailModal" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h2>Application Details</h2>
+                <span class="close" onclick="closeApplicationDetailModal()">&times;</span>
+            </div>
+            <div id="applicationDetailContent"></div>
+        </div>
+    </div>
+    
+    <script src="scripts/data.js"></script>
+    <script src="scripts/common.js"></script>
+    <script src="scripts/tenants.js"></script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maintenance - Property Management System</title>
+    <link rel="stylesheet" href="styles/common.css">
+    <link rel="stylesheet" href="styles/maintenance.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">🏢 PMS</div>
+        <div class="nav-links">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="properties.html">Properties</a>
+            <a href="tenants.html">Tenants</a>
+            <a href="maintenance.html" class="active">Maintenance</a>
+            <a href="finances.html">Finances</a>
+            <a href="documents.html">Documents</a>
+        </div>
+        <div class="nav-user">
+            <span id="userName">User</span>
+            <button onclick="logout()" class="btn-logout">Logout</button>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <div class="page-header">
+            <h1>Maintenance Requests</h1>
+            <button class="btn-primary" onclick="openMaintenanceModal()">+ New Request</button>
+        </div>
+        
+        <div class="filters">
+            <select id="filterPriority" class="filter-select" onchange="filterRequests()">
+                <option value="all">All Priorities</option>
+                <option value="urgent">Urgent</option>
+                <option value="high">High</option>
+                <option value="medium">Medium</option>
+                <option value="low">Low</option>
+            </select>
+            <select id="filterStatus" class="filter-select" onchange="filterRequests()">
+                <option value="all">All Status</option>
+                <option value="pending">Pending</option>
+                <option value="in-progress">In Progress</option>
+                <option value="completed">Completed</option>
+            </select>
+            <input type="text" id="searchRequests" placeholder="Search requests..." class="search-input" oninput="filterRequests()">
+        </div>
+        
+        <div class="maintenance-grid" id="maintenanceGrid"></div>
+    </div>
+    
+    <!-- Maintenance Request Modal -->
+    <div id="maintenanceModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>New Maintenance Request</h2>
+                <span class="close" onclick="closeMaintenanceModal()">&times;</span>
+            </div>
+            <form id="maintenanceForm">
+                <div class="form-group">
+                    <label for="reqProperty">Property</label>
+                    <select id="reqProperty" required>
+                        <option value="">Select property</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="reqCategory">Category</label>
+                    <select id="reqCategory" required>
+                        <option value="">Select category</option>
+                        <option value="plumbing">Plumbing</option>
+                        <option value="electrical">Electrical</option>
+                        <option value="hvac">HVAC</option>
+                        <option value="appliance">Appliance</option>
+                        <option value="structural">Structural</option>
+                        <option value="pest">Pest Control</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="reqPriority">Priority</label>
+                    <select id="reqPriority" required>
+                        <option value="low">Low - Can wait</option>
+                        <option value="medium" selected>Medium - Normal</option>
+                        <option value="high">High - Important</option>
+                        <option value="urgent">Urgent - Emergency</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="reqTitle">Issue Title</label>
+                    <input type="text" id="reqTitle" placeholder="Brief description" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="reqDescription">Detailed Description</label>
+                    <textarea id="reqDescription" rows="4" placeholder="Describe the issue in detail..." required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="reqContact">Contact Phone</label>
+                    <input type="tel" id="reqContact" required>
+                </div>
+                
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" onclick="closeMaintenanceModal()">Cancel</button>
+                    <button type="submit" class="btn-primary">Submit Request</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Request Detail Modal -->
+    <div id="requestDetailModal" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h2>Request Details</h2>
+                <span class="close" onclick="closeRequestDetailModal()">&times;</span>
+            </div>
+            <div id="requestDetailContent"></div>
+        </div>
+    </div>
+    
+    <script src="scripts/data.js"></script>
+    <script src="scripts/common.js"></script>
+    <script src="scripts/maintenance.js"></script>
+</body>
+</html>

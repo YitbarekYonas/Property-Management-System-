@@ -1,0 +1,251 @@
+/* Finance Stats */
+.finance-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.finance-stats .stat-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.finance-stats .stat-card h3 {
+    color: #666;
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+.amount {
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+.amount.positive {
+    color: #28a745;
+}
+
+.amount.negative {
+    color: #dc3545;
+}
+
+.amount.warning {
+    color: #ffc107;
+}
+
+/* Tables */
+.rent-table,
+.deposits-table,
+.utilities-table,
+.transactions-table {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.table-row {
+    display: grid;
+    gap: 15px;
+    padding: 20px;
+    border-bottom: 1px solid #e1e8ed;
+    align-items: center;
+}
+
+.table-row.header {
+    background: #f8f9fa;
+    font-weight: 600;
+    color: #333;
+}
+
+.table-row:last-child {
+    border-bottom: none;
+}
+
+/* Rent Table */
+.rent-table .table-row {
+    grid-template-columns: 2fr 1.5fr 1fr 1fr 1fr 1.5fr;
+}
+
+.rent-status {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.rent-status.paid {
+    background: #d4edda;
+    color: #155724;
+}
+
+.rent-status.pending {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.rent-status.overdue {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.btn-record-payment {
+    padding: 6px 12px;
+    background: #667eea;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.btn-record-payment:hover {
+    background: #5568d3;
+}
+
+/* Deposits Table */
+.deposits-table .table-row {
+    grid-template-columns: 2fr 1.5fr 1fr 1fr 1fr;
+}
+
+.deposit-status {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.deposit-status.held {
+    background: #cce5ff;
+    color: #004085;
+}
+
+.deposit-status.returned {
+    background: #d4edda;
+    color: #155724;
+}
+
+.deposit-status.forfeited {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+/* Utilities Table */
+.utilities-table .table-row {
+    grid-template-columns: 2fr 1fr 1fr 1fr 1fr 1.5fr;
+}
+
+.utility-type {
+    text-transform: capitalize;
+}
+
+.split-indicator {
+    font-size: 0.75rem;
+    color: #666;
+    font-style: italic;
+}
+
+/* Transactions Table */
+.transactions-table .table-row {
+    grid-template-columns: 1fr 2fr 1.5fr 1fr 1fr 1fr;
+}
+
+.transaction-type {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.type-rent {
+    background: #e7f0ff;
+    color: #667eea;
+}
+
+.type-deposit {
+    background: #d4edda;
+    color: #155724;
+}
+
+.type-utility {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.type-late_fee {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.payment-method {
+    text-transform: capitalize;
+    color: #666;
+    font-size: 0.85rem;
+}
+
+/* Payment Modal */
+#paymentDetails {
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.payment-info-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid #e1e8ed;
+}
+
+.payment-info-row:last-child {
+    border-bottom: none;
+}
+
+.payment-info-label {
+    color: #666;
+    font-weight: 500;
+}
+
+.payment-info-value {
+    color: #333;
+    font-weight: 600;
+}
+
+.late-fee-warning {
+    background: #fff3cd;
+    border: 1px solid #ffc107;
+    padding: 12px;
+    border-radius: 6px;
+    margin-top: 10px;
+    color: #856404;
+    font-size: 0.9rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .rent-table .table-row,
+    .deposits-table .table-row,
+    .utilities-table .table-row,
+    .transactions-table .table-row {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+    
+    .table-row.header {
+        display: none;
+    }
+    
+    .finance-stats {
+        grid-template-columns: 1fr;
+    }
+}

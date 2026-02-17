@@ -1,0 +1,321 @@
+/* Applications Table */
+.applications-table {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.app-row {
+    display: grid;
+    grid-template-columns: 2fr 2fr 1.5fr 1fr 1fr;
+    gap: 15px;
+    padding: 20px;
+    border-bottom: 1px solid #e1e8ed;
+    transition: background 0.3s;
+    cursor: pointer;
+    align-items: center;
+}
+
+.app-row:hover {
+    background: #f8f9fa;
+}
+
+.app-row.header {
+    background: #f8f9fa;
+    font-weight: 600;
+    color: #333;
+    cursor: default;
+}
+
+.app-cell {
+    font-size: 0.9rem;
+}
+
+.app-name {
+    font-weight: 600;
+    color: #333;
+}
+
+.app-email {
+    color: #666;
+    font-size: 0.85rem;
+}
+
+.app-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-approve {
+    padding: 6px 12px;
+    background: #28a745;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.btn-approve:hover {
+    background: #218838;
+}
+
+.btn-reject {
+    padding: 6px 12px;
+    background: #dc3545;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.btn-reject:hover {
+    background: #c82333;
+}
+
+/* Tenants Grid */
+.tenants-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.tenant-card {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.tenant-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+}
+
+.tenant-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #e1e8ed;
+}
+
+.tenant-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.tenant-info h3 {
+    color: #333;
+    margin-bottom: 3px;
+}
+
+.tenant-info p {
+    color: #666;
+    font-size: 0.85rem;
+}
+
+.tenant-details {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.tenant-detail-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+}
+
+.tenant-detail-label {
+    color: #666;
+}
+
+.tenant-detail-value {
+    color: #333;
+    font-weight: 600;
+}
+
+.tenant-actions {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #e1e8ed;
+    display: flex;
+    gap: 10px;
+}
+
+.btn-contact {
+    flex: 1;
+    padding: 8px;
+    background: #667eea;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.btn-contact:hover {
+    background: #5568d3;
+}
+
+/* Screening List */
+.screening-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.screening-card {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.screening-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.screening-applicant {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #333;
+}
+
+.screening-status {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    background: #fff3cd;
+    color: #856404;
+}
+
+.screening-details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.screening-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.field-label {
+    color: #666;
+    font-size: 0.85rem;
+}
+
+.field-value {
+    color: #333;
+    font-weight: 600;
+}
+
+.screening-checks {
+    margin-bottom: 15px;
+}
+
+.screening-checks h4 {
+    color: #333;
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+}
+
+.checks-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+}
+
+.check-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px;
+    background: #f8f9fa;
+    border-radius: 6px;
+    font-size: 0.85rem;
+}
+
+.check-pass {
+    color: #28a745;
+}
+
+.check-fail {
+    color: #dc3545;
+}
+
+.screening-actions {
+    display: flex;
+    gap: 10px;
+}
+
+/* Application Detail Modal */
+.application-detail-content {
+    padding: 30px;
+}
+
+.detail-section {
+    margin-bottom: 25px;
+}
+
+.detail-section h3 {
+    color: #333;
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+    border-bottom: 2px solid #f0f0f0;
+    padding-bottom: 10px;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #f5f5f5;
+}
+
+.detail-row:last-child {
+    border-bottom: none;
+}
+
+@media (max-width: 768px) {
+    .app-row {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+    
+    .app-row.header {
+        display: none;
+    }
+    
+    .tenants-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .screening-details {
+        grid-template-columns: 1fr;
+    }
+}

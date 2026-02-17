@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Property Management System - Login</title>
+    <link rel="stylesheet" href="styles/login.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-box">
+            <div class="logo">
+                <h1>🏢 PMS</h1>
+                <p>Property Management System</p>
+            </div>
+            
+            <form id="loginForm">
+                <h2>Welcome Back</h2>
+                <p class="subtitle">Sign in to manage your properties</p>
+                
+                <div class="form-group">
+                    <label for="userType">User Type</label>
+                    <select id="userType" required>
+                        <option value="">Select user type</option>
+                        <option value="agent">Property Agent</option>
+                        <option value="landlord">Landlord</option>
+                        <option value="tenant">Tenant</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" placeholder="Enter your username" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Enter your password" required>
+                </div>
+                
+                <div class="error-message" id="errorMessage"></div>
+                
+                <button type="submit" class="btn-primary">Sign In</button>
+                
+                <div class="demo-accounts">
+                    <p><strong>Demo Accounts:</strong></p>
+                    <p>Agent: <code>agent001 / pass123</code></p>
+                    <p>Landlord: <code>landlord001 / pass123</code></p>
+                    <p>Tenant: <code>tenant001 / pass123</code></p>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <script src="scripts/data.js"></script>
+    <script src="scripts/login.js"></script>
+</body>
+</html>

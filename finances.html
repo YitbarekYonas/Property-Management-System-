@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finances - Property Management System</title>
+    <link rel="stylesheet" href="styles/common.css">
+    <link rel="stylesheet" href="styles/finances.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">🏢 PMS</div>
+        <div class="nav-links">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="properties.html">Properties</a>
+            <a href="tenants.html">Tenants</a>
+            <a href="maintenance.html">Maintenance</a>
+            <a href="finances.html" class="active">Finances</a>
+            <a href="documents.html">Documents</a>
+        </div>
+        <div class="nav-user">
+            <span id="userName">User</span>
+            <button onclick="logout()" class="btn-logout">Logout</button>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <div class="page-header">
+            <h1>Financial Management</h1>
+        </div>
+        
+        <div class="finance-stats">
+            <div class="stat-card">
+                <h3>Total Collected</h3>
+                <p class="amount positive" id="totalCollected">$0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Outstanding</h3>
+                <p class="amount negative" id="totalOutstanding">$0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Late Payments</h3>
+                <p class="amount warning" id="totalLate">$0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Security Deposits</h3>
+                <p class="amount" id="totalDeposits">$0</p>
+            </div>
+        </div>
+        
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('rent')">Rent Collection</button>
+            <button class="tab-btn" onclick="switchTab('deposits')">Security Deposits</button>
+            <button class="tab-btn" onclick="switchTab('utilities')">Utility Bills</button>
+            <button class="tab-btn" onclick="switchTab('transactions')">All Transactions</button>
+        </div>
+        
+        <div id="rentTab" class="tab-content active">
+            <div class="section-header">
+                <h2>Rent Collection</h2>
+                <button class="btn-primary" onclick="generateRentInvoices()">Generate Monthly Invoices</button>
+            </div>
+            <div class="rent-table" id="rentTable"></div>
+        </div>
+        
+        <div id="depositsTab" class="tab-content">
+            <div class="section-header">
+                <h2>Security Deposits</h2>
+            </div>
+            <div class="deposits-table" id="depositsTable"></div>
+        </div>
+        
+        <div id="utilitiesTab" class="tab-content">
+            <div class="section-header">
+                <h2>Utility Bill Management</h2>
+                <button class="btn-primary" onclick="openUtilityModal()">+ Add Utility Bill</button>
+            </div>
+            <div class="utilities-table" id="utilitiesTable"></div>
+        </div>
+        
+        <div id="transactionsTab" class="tab-content">
+            <div class="section-header">
+                <h2>All Transactions</h2>
+                <div class="filters">
+                    <select id="filterMonth" class="filter-select" onchange="filterTransactions()">
+                        <option value="all">All Months</option>
+                    </select>
+                    <select id="filterType" class="filter-select" onchange="filterTransactions()">
+                        <option value="all">All Types</option>
+                        <option value="rent">Rent</option>
+                        <option value="deposit">Deposit</option>
+                        <option value="utility">Utility</option>
+                        <option value="late_fee">Late Fee</option>
+                    </select>
+                </div>
+            </div>
+            <div class="transactions-table" id="transactionsTable"></div>
+        </div>
+    </div>
+    
+    <!-- Payment Modal -->
+    <div id="paymentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Record Payment</h2>
+                <span class="close" onclick="closePaymentModal()">&times;</span>
+            </div>
+            <form id="paymentForm">
+                <div id="paymentDetails"></div>
+                <div class="form-group">
+                    <label for="paymentMethod">Payment Method</label>
+                    <select id="paymentMethod" required>
+                        <option value="check">Check</option>
+                        <option value="cash">Cash</option>
+                        <option value="bank_transfer">Bank Transfer</option>
+                        <option value="credit_card">Credit Card</option>
+                        <option value="online">Online Payment</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="paymentDate">Payment Date</label>
+                    <input type="date" id="paymentDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="paymentNotes">Notes (Optional)</label>
+                    <textarea id="paymentNotes" rows="2"></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" onclick="closePaymentModal()">Cancel</button>
+                    <button type="submit" class="btn-primary">Record Payment</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Utility Bill Modal -->
+    <div id="utilityModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add Utility Bill</h2>
+                <span class="close" onclick="closeUtilityModal()">&times;</span>
+            </div>
+            <form id="utilityForm">
+                <div class="form-group">
+                    <label for="utilProperty">Property</label>
+                    <select id="utilProperty" required></select>
+                </div>
+                <div class="form-group">
+                    <label for="utilType">Utility Type</label>
+                    <select id="utilType" required>
+                        <option value="electricity">Electricity</option>
+                        <option value="water">Water</option>
+                        <option value="gas">Gas</option>
+                        <option value="internet">Internet</option>
+                        <option value="trash">Trash</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="utilAmount">Total Amount ($)</label>
+                        <input type="number" id="utilAmount" step="0.01" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="utilDueDate">Due Date</label>
+                        <input type="date" id="utilDueDate" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="utilSplit">
+                        Split equally among tenants
+                    </label>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" onclick="closeUtilityModal()">Cancel</button>
+                    <button type="submit" class="btn-primary">Add Bill</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <script src="scripts/data.js"></script>
+    <script src="scripts/common.js"></script>
+    <script src="scripts/finances.js"></script>
+</body>
+</html>

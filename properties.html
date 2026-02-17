@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Properties - Property Management System</title>
+    <link rel="stylesheet" href="styles/common.css">
+    <link rel="stylesheet" href="styles/properties.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">🏢 PMS</div>
+        <div class="nav-links">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="properties.html" class="active">Properties</a>
+            <a href="tenants.html">Tenants</a>
+            <a href="maintenance.html">Maintenance</a>
+            <a href="finances.html">Finances</a>
+            <a href="documents.html">Documents</a>
+        </div>
+        <div class="nav-user">
+            <span id="userName">User</span>
+            <button onclick="logout()" class="btn-logout">Logout</button>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <div class="page-header">
+            <h1>Property Listings</h1>
+            <button class="btn-primary" onclick="openAddPropertyModal()">+ Add Property</button>
+        </div>
+        
+        <div class="filters">
+            <input type="text" id="searchProperty" placeholder="Search properties..." class="search-input">
+            <select id="filterStatus" class="filter-select">
+                <option value="all">All Status</option>
+                <option value="available">Available</option>
+                <option value="occupied">Occupied</option>
+                <option value="maintenance">Under Maintenance</option>
+            </select>
+            <select id="filterType" class="filter-select">
+                <option value="all">All Types</option>
+                <option value="apartment">Apartment</option>
+                <option value="house">House</option>
+                <option value="condo">Condo</option>
+                <option value="commercial">Commercial</option>
+            </select>
+        </div>
+        
+        <div class="properties-grid" id="propertiesGrid"></div>
+    </div>
+    
+    <!-- Add Property Modal -->
+    <div id="addPropertyModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add New Property</h2>
+                <span class="close" onclick="closeAddPropertyModal()">&times;</span>
+            </div>
+            <form id="addPropertyForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="propertyName">Property Name</label>
+                        <input type="text" id="propertyName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="propertyType">Type</label>
+                        <select id="propertyType" required>
+                            <option value="apartment">Apartment</option>
+                            <option value="house">House</option>
+                            <option value="condo">Condo</option>
+                            <option value="commercial">Commercial</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="propertyAddress">Address</label>
+                    <input type="text" id="propertyAddress" required>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="propertyBedrooms">Bedrooms</label>
+                        <input type="number" id="propertyBedrooms" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="propertyBathrooms">Bathrooms</label>
+                        <input type="number" id="propertyBathrooms" min="0" step="0.5" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="propertySize">Size (sq ft)</label>
+                        <input type="number" id="propertySize" min="0" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="propertyRent">Monthly Rent ($)</label>
+                        <input type="number" id="propertyRent" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="propertyDeposit">Security Deposit ($)</label>
+                        <input type="number" id="propertyDeposit" min="0" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="propertyImage">Image URL</label>
+                    <input type="text" id="propertyImage" placeholder="https://...">
+                </div>
+                
+                <div class="form-group">
+                    <label for="propertyDescription">Description</label>
+                    <textarea id="propertyDescription" rows="3"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="propertyAmenities">Amenities (comma separated)</label>
+                    <input type="text" id="propertyAmenities" placeholder="Pool, Gym, Parking...">
+                </div>
+                
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" onclick="closeAddPropertyModal()">Cancel</button>
+                    <button type="submit" class="btn-primary">Add Property</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Property Detail Modal -->
+    <div id="propertyDetailModal" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h2 id="detailPropertyName">Property Details</h2>
+                <span class="close" onclick="closePropertyDetailModal()">&times;</span>
+            </div>
+            <div class="property-detail-content" id="propertyDetailContent"></div>
+        </div>
+    </div>
+    
+    <script src="scripts/data.js"></script>
+    <script src="scripts/common.js"></script>
+    <script src="scripts/properties.js"></script>
+</body>
+</html>
